@@ -83,7 +83,7 @@ spec:
                 - nautilus-it-gpu06.fullerton.edu
       containers:
       - name: server
-        image: ghcr.io/schmidtdse/geo-query:v0.9.10@sha256:d6c3637f4d7f1c3c63b46f587fb10150e730df16f07f5653ae758f3a94cc48db
+        image: ghcr.io/schmidtdse/geo-query:v0.11.1@sha256:5a13f42ecbc452a4f6a0e48715c1cdcc58c5e2bc43dd65699908262405a64053
         volumeMounts:
         - name: tmp
           mountPath: /tmp
@@ -99,7 +99,7 @@ spec:
         # Release identity: the image's own ENV says "main"; keep this in step
         # with the tag in `image:` above.
         - name: APP_VERSION
-          value: "v0.9.10"
+          value: "v0.11.1"
         # Read the catalog over the in-cluster Service, not the public ingress
         # — the same lesson as the /api/llm upstream in configmap.yaml. The
         # document itself keeps absolute public hrefs (STAC requires an
