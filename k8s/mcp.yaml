@@ -124,8 +124,10 @@ spec:
         # (mcp-data-server#262) rather than crash-looping behind nginx.
         - name: STAC_ALLOW_DEGRADED_START
           value: "true"
-        # Hex-tile URLs handed to the browser are built from this
-        # (tiles/pyramid.py:167), so it must match the ingress host below.
+        # Hex-tile URLs the server returns are built from this
+        # (tiles/pyramid.py:167). The host has had no Ingress since
+        # 2026-11-09: it is only a prefix, which the app's nginx rewrites to
+        # its own /tiles/ (MCP_TILES_SOURCE in deployment.yaml must match).
         # TILE_BUCKET_BASE is deliberately unset: the default
         # s3://public-output is written anonymously against the default
         # endpoint, exactly as on the shared duckdb-mcp, which sets no S3 env
@@ -140,8 +142,8 @@ spec:
               name: duckdb-mcp-auth
               key: MCP_AUTH_TOKEN
         # Hex tiles stay public: the pyramid already sits in the anonymously
-        # readable s3://public-output, and the browser fetches tiles directly
-        # from MCP_PUBLIC_BASE_URL. Needs v0.9.3 or later.
+        # readable s3://public-output. The browser fetches them through the
+        # app's /tiles/. Needs v0.9.3 or later.
         - name: MCP_AUTH_PUBLIC_TILES
           value: "true"
         - name: POD_MEMORY_LIMIT
@@ -197,42 +199,3 @@ spec:
       port: 8000
       targetPort: 8000
       name: http
----
-# Dedicated host rather than a same-origin /api/mcp proxy through the app's
-# nginx: it mirrors today's cross-origin duckdb-mcp exactly (identical CORS
-# preflight behaviour, no nginx change) and keeps the hex-tile endpoint
-# (/tiles/hex/...) on the same host the server advertises via
-# MCP_PUBLIC_BASE_URL. Wyoming needs the proxy shape only because of its auth
-# sidecar. CORS/timeout annotations are copied from mcp-server-duckdb-ingress.
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: ca30x30-mcp-ingress
-  namespace: biodiversity
-  annotations:
-    haproxy-ingress.github.io/balance-algorithm: leastconn
-    haproxy-ingress.github.io/cors-enable: "true"
-    haproxy-ingress.github.io/cors-allow-origin: "*"
-    haproxy-ingress.github.io/cors-allow-methods: "GET, POST, OPTIONS"
-    haproxy-ingress.github.io/cors-allow-headers: "DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization,mcp-session-id"
-    haproxy-ingress.github.io/cors-allow-credentials: "true"
-    haproxy-ingress.github.io/cors-max-age: "86400"
-    haproxy-ingress.github.io/timeout-client: "600s"
-    haproxy-ingress.github.io/timeout-server: "600s"
-    haproxy-ingress.github.io/timeout-tunnel: "3600s"
-spec:
-  ingressClassName: haproxy
-  tls:
-    - hosts:
-        - ca30x30-mcp.nrp-nautilus.io
-  rules:
-    - host: ca30x30-mcp.nrp-nautilus.io
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: ca30x30-mcp
-                port:
-                  number: 8000
