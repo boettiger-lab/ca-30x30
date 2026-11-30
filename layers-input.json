@@ -879,6 +879,10 @@
         "button": true,
         "agent_tool": false
       }
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.9.0/core/plugins/uploads.js",
+      "options": {}
     }
   ],
   "export": true
