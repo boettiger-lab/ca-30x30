@@ -3,14 +3,10 @@
 # The shared `duckdb-mcp` serves ~6 public apps plus unscoped Claude Code
 # clients off the whole 314-collection catalog, so the agent could fetch S3
 # paths and schemas for datasets this app never configures (e.g. NLCD).
-# Catalog scope is a *deployment* property (mcp-data-server#420,
-# geo-agent#354), so the fix is a replica of our own reading a curated
-# catalog: `stac/catalog.json`, generated from `layers-input.json` by
-# `scripts/build-stac-catalog.py` and served by the app pod's nginx.
-#
-# `STAC_DISCOVERY=0` drops `browse_stac_catalog` and `catalog://list`; the
-# curated catalog is what closes the `get_stac_details(<any id>)` path, which
-# discovery gating alone does not.
+# Since geo-query v0.10.0 the server reads no STAC: GLEN loads the curated
+# `stac/catalog.json` (generated from `layers-input.json` by
+# `scripts/build-stac-catalog.py`) in the browser and sends the agent only
+# what this app configures.
 #
 # Shape follows `wyoming-mcp` (same image digest, us-west affinity, resources,
 # probes) minus its private-S3 / auth-token plumbing: this app's data is public.
@@ -31,7 +27,7 @@ spec:
   # just has 6 replicas to hide it. Unbounded DuckDB temp spill against that
   # limit is an mcp-data-server concern; this is the app-side mitigation.
   # 6 for the in-person conference-room test on 2026-09-29 (matches the shared
-  # duckdb-mcp); the sessionless leastconn ingress spreads load across them.
+  # duckdb-mcp); the Service spreads the app nginx's connections across them.
   replicas: 6
   strategy:
     type: RollingUpdate
@@ -100,30 +96,9 @@ spec:
         # with the tag in `image:` above.
         - name: APP_VERSION
           value: "v0.11.1"
-        # Read the catalog over the in-cluster Service, not the public ingress
-        # — the same lesson as the /api/llm upstream in configmap.yaml. The
-        # document itself keeps absolute public hrefs (STAC requires an
-        # absolute `self`, and pystac resolves relative child hrefs against the
-        # base), which is what STAC_PUBLIC_CATALOG_URL reports to clients.
-        # Port 8090 is the app's STAC-only listener, the only app port this
-        # pod's egress policy (k8s/mcp-egress-networkpolicy.yaml) lets it reach.
-        - name: STAC_CATALOG_URL
-          value: "http://ca-30x30.biodiversity.svc.cluster.local:8090/stac/catalog.json"
         # NRP Ceph is read through the internal RGW, the server's default
         # (rook-ceph-rgw-nautiluss3.rook, plain http). The egress policy
         # (k8s/mcp-egress-networkpolicy.yaml) allows port 80 for it (glen-ops#324).
-        - name: STAC_PUBLIC_CATALOG_URL
-          value: "https://ca-30x30.nrp-nautilus.io/stac/catalog.json"
-        # No browse_stac_catalog / catalog://list. The app forwards each
-        # configured collection's STAC inline on every call, so nothing this
-        # app does depends on discovery.
-        - name: STAC_DISCOVERY
-          value: "0"
-        # The catalog is served by the app pod, so a cold cluster start can
-        # race. Boot degraded and let the periodic refresh pick it up
-        # (mcp-data-server#262) rather than crash-looping behind nginx.
-        - name: STAC_ALLOW_DEGRADED_START
-          value: "true"
         # Hex-tile URLs the server returns are built from this
         # (tiles/pyramid.py:167). The host has had no Ingress since
         # 2026-11-09: it is only a prefix, which the app's nginx rewrites to
