@@ -18,17 +18,28 @@ import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tokens } from '../app/tokens.js';
 
-const GLEN = 'v0.22.0';      // keep in step with index.html
+const GLEN = 'v0.22.1';      // keep in step with index.html
 
 async function glenEngine() {
     if (process.env.GLEN_DIR) return import(pathToFileURL(join(resolve(process.env.GLEN_DIR), 'core', 'engine.js')).href);
-    const dir = join(tmpdir(), `glen-charts-${GLEN}`, 'core');
-    await mkdir(dir, { recursive: true });
-    for (const f of ['engine.js', 'mcp.js']) {
-        const res = await fetch(`https://cdn.jsdelivr.net/gh/SchmidtDSE/glen-charts@${GLEN}/core/${f}`);
-        if (!res.ok) throw new Error(`glen-charts ${GLEN} ${f}: ${res.status}`);
-        await writeFile(join(dir, f), await res.text());
-    }
+    // engine.js and the library files it imports, followed through their
+    // relative imports, as the browser loads them.
+    const root = join(tmpdir(), `glen-charts-${GLEN}`);
+    const seen = new Set();
+    const get = async rel => {
+        if (seen.has(rel)) return;
+        seen.add(rel);
+        const res = await fetch(`https://cdn.jsdelivr.net/gh/SchmidtDSE/glen-charts@${GLEN}/${rel}`);
+        if (!res.ok) throw new Error(`glen-charts ${GLEN} ${rel}: ${res.status}`);
+        const text = await res.text();
+        await mkdir(dirname(join(root, rel)), { recursive: true });
+        await writeFile(join(root, rel), text);
+        for (const [, spec] of text.matchAll(/^import[^'"]*['"](\.{1,2}\/[^'"]+)['"]/gm)) {
+            await get(join(dirname(rel), spec));
+        }
+    };
+    await get('core/engine.js');
+    const dir = join(root, 'core');
     return import(pathToFileURL(join(dir, 'engine.js')).href);
 }
 
