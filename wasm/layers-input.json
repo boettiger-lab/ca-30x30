@@ -900,7 +900,12 @@
                 "agent_tool": false
             }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.9.0/core/plugins/uploads.js"
+        {
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.9.0/core/plugins/uploads.js",
+            "options": {
+                "max_bytes": 20971520
+            }
+        }
     ],
     "export": true
 }
