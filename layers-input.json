@@ -867,7 +867,7 @@
     {
       "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.10.0/core/plugins/mcp.js",
       "options": {
-        "url": "https://ca30x30-mcp.nrp-nautilus.io/mcp",
+        "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },

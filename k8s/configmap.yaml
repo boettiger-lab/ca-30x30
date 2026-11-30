@@ -34,8 +34,8 @@ data:
         listen 80;
         server_name _;
 
-        # /api/mcp and /tiles/ go to this app's own DuckDB MCP replica
-        # (ca30x30-mcp, the Deployment's MCP_UPSTREAM).
+        # /api/mcp and /tiles/ go to the shared DuckDB MCP server
+        # (the Deployment's MCP_UPSTREAM).
         include /etc/nginx/glen/base.conf;
         include /etc/nginx/glen/llm.conf;
         include /etc/nginx/glen/mcp.conf;
@@ -45,8 +45,8 @@ data:
             alias /usr/share/nginx/html/stac/;
         }
 
-        # The assessment sub-app queries the shared duckdb-mcp rather than
-        # this app's replica. Same token, same reason as /api/mcp.
+        # The assessment sub-app's route to the same shared server, named in
+        # its config/app.json.
         location /api/duckdb-mcp {
             proxy_set_header X-Real-IP $client_addr;
             limit_req zone=mcp burst=120 nodelay;
