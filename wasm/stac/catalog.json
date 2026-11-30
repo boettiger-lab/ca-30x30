@@ -3,7 +3,7 @@
   "stac_version": "1.0.0",
   "id": "ca-30x30",
   "title": "California 30x30 \u2014 app data scope",
-  "description": "Curated STAC catalog: exactly the collections this app configures in layers-input.json. Served to ca30x30-mcp as STAC_CATALOG_URL so the agent's data universe is the app's own.",
+  "description": "Curated STAC catalog: exactly the collections this app configures in layers-input.json. GLEN loads it as the app catalog, so the agent's data universe is the app's own.",
   "links": [
     {
       "rel": "child",
