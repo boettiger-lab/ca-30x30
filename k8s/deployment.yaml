@@ -48,8 +48,8 @@ spec:
           # The no-LLM Assessment Explorer at /assessment/ (#137). The GitHub Pages copy
           # redirects here since #158, so it must be served from this pod too.
           cp -r /tmp/repo/assessment /usr/share/nginx/html/
-          # Curated STAC catalog served at /stac/catalog.json and read by
-          # ca30x30-mcp as STAC_CATALOG_URL (ca-30x30#126).
+          # Curated STAC catalog served at /stac/catalog.json, the `catalog`
+          # GLEN loads (ca-30x30#126).
           cp -r /tmp/repo/stac /usr/share/nginx/html/
           # The shared nginx snippets (glen-ops#340), pinned like the GLEN version.
           git clone --depth 1 --branch nginx-v2 https://github.com/SchmidtDSE/glen-template.git /tmp/glen
@@ -64,9 +64,6 @@ spec:
         image: nginx:1.31.9-alpine
         ports:
         - containerPort: 80
-        # STAC-only listener for ca30x30-mcp (k8s/configmap.yaml).
-        - containerPort: 8090
-          name: stac
         env:
         - name: TMPDIR
           value: "/tmp"

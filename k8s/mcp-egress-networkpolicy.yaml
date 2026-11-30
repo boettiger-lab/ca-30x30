@@ -1,9 +1,8 @@
 # Egress for ca30x30-mcp, this app's DuckDB MCP replica (k8s/mcp.yaml).
 #
 # The server runs SQL written by its callers, so what the pod can reach is what a
-# query can reach. It gets DNS, http(s) to public addresses, and this app's STAC
-# catalog on the app's STAC-only port 8090 (k8s/configmap.yaml). Nothing else in
-# the cluster.
+# query can reach. It gets DNS and http(s) to public addresses. Nothing in the
+# cluster.
 #
 # Port 80 is for the internal RGW (rook-ceph-rgw-nautiluss3.rook), where NRP Ceph
 # is read: its pods use hostNetwork, so after the Service address is translated
@@ -14,7 +13,6 @@
 # reads on 2026-11-10.
 #
 # Apply this file on its own (`kubectl apply -f k8s/mcp-egress-networkpolicy.yaml`).
-# Never apply k8s/mcp.yaml whole: it still holds an Ingress NRP removed.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -60,10 +58,3 @@ spec:
           port: 443
         - protocol: TCP
           port: 80
-    - to:
-        - podSelector:
-            matchLabels:
-              app: ca-30x30
-      ports:
-        - protocol: TCP
-          port: 8090

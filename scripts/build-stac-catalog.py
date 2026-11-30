@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate stac/catalog.json from layers-input.json.
 
-The curated catalog is the agent's data universe: `ca30x30-mcp` reads it as
-`STAC_CATALOG_URL`, so `get_stac_details` can only resolve IDs this app
-actually configures (ca-30x30#126). Run after editing `collections` and commit
+The curated catalog is the agent's data universe: it is the `catalog` GLEN
+loads, so the agent sees only the collections this app configures
+(ca-30x30#126). Run after editing `collections` and commit
 the result — CI re-runs this and fails on a dirty tree.
 """
 import json
@@ -29,7 +29,7 @@ catalog = {
     "title": "California 30x30 — app data scope",
     "description": (
         "Curated STAC catalog: exactly the collections this app configures in "
-        "layers-input.json. Served to ca30x30-mcp as STAC_CATALOG_URL so the agent's "
+        "layers-input.json. GLEN loads it as the app catalog, so the agent's "
         "data universe is the app's own."
     ),
     "links": [
