@@ -73,14 +73,13 @@ spec:
         - name: LLM_UPSTREAM
           value: "http://open-llm-proxy.biodiversity.svc.cluster.local:8002"
         - name: MCP_UPSTREAM
-          value: "http://ca30x30-mcp.biodiversity.svc.cluster.local:8000"
+          value: "http://mcp-server-duckdb.biodiversity.svc.cluster.local:8000"
         - name: MCP_HOST
-          value: "ca30x30-mcp.nrp-nautilus.io"
+          value: "duckdb-mcp.nrp-nautilus.io"
         - name: MCP_TILES_SOURCE
-          value: "https://ca30x30-mcp.nrp-nautilus.io/tiles/"
-        # Dedicated replica scoped to this app's curated catalog (k8s/mcp.yaml,
-        # ca-30x30#126). config.json is generated from this at pod start and
-        # runtime config wins, so this is the effective value.
+          value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
+        # config.json is generated from this at pod start and runtime config
+        # wins, so this is the effective value.
         # Same-origin MCP path: nginx proxies it to the shared server and
         # attaches the bearer token, so the browser never holds the token
         # (geo-query#453). Absolute, because GLEN does new URL(mcp_url).
