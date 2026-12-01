@@ -48,6 +48,10 @@ data:
         # The assessment sub-app's route to the same shared server, named in
         # its config/app.json.
         location /api/duckdb-mcp {
+            # An uploaded area's first query carries its polygons as WKT, which
+            # can run to many megabytes; above nginx's 1 MB default every chart
+            # fails with 413. 32m covers the explorer's 20 MB upload limit.
+            client_max_body_size 32m;
             proxy_set_header X-Real-IP $client_addr;
             limit_req zone=mcp burst=120 nodelay;
             proxy_pass http://mcp-server-duckdb.biodiversity.svc.cluster.local:8000/mcp;
