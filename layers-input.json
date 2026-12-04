@@ -640,7 +640,7 @@
           "tooltip_fields": [
             "county",
             "CIscore",
-            "CIscore_Pctl",
+            "CIscoreP",
             "Poverty_Pctl"
           ]
         }
