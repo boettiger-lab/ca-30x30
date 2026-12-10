@@ -7,7 +7,7 @@
     },
     "sidebar": {
         "enabled": true,
-        "chat_title": "Chat"
+        "default_width": 640
     },
     "view": {
         "center": [
@@ -105,7 +105,7 @@
             "assets": [
                 {
                     "id": "conserved-areas-terrestrial-2025-pmtiles",
-                    "display_name": "Conserved Areas, Terrestrial (2025)",
+                    "display_name": "2025 30x30 Conserved Areas",
                     "group": "Progress Data",
                     "visible": true,
                     "tooltip_fields": [
@@ -115,6 +115,80 @@
                         "reGAP",
                         "ACCESS_TYP",
                         "Acres"
+                    ],
+                    "param_filters": [
+                        {
+                            "param": "manager",
+                            "property": "MNG_AG_LEV",
+                            "values": "levels"
+                        },
+                        {
+                            "param": "agency",
+                            "property": "MNG_AGENCY",
+                            "values": "agencies"
+                        },
+                        {
+                            "param": "agency_state",
+                            "property": "MNG_AGENCY",
+                            "values": "agencies"
+                        },
+                        {
+                            "param": "agency_local",
+                            "property": "MNG_AGENCY",
+                            "values": "agencies"
+                        },
+                        {
+                            "param": "agency_nonprofit",
+                            "property": "MNG_AGENCY",
+                            "values": "agencies"
+                        },
+                        {
+                            "param": "agency_other",
+                            "property": "MNG_AGENCY",
+                            "values": "agencies"
+                        }
+                    ],
+                    "default_style": {
+                        "fill-color": [
+                            "case",
+                            [
+                                ">=",
+                                [
+                                    "+",
+                                    [
+                                        "to-number",
+                                        [
+                                            "get",
+                                            "Final_g1_p"
+                                        ],
+                                        0
+                                    ],
+                                    [
+                                        "to-number",
+                                        [
+                                            "get",
+                                            "Final_g2_p"
+                                        ],
+                                        0
+                                    ]
+                                ],
+                                50
+                            ],
+                            "#1b6e3a",
+                            "#7dbb63"
+                        ],
+                        "fill-opacity": 0.55
+                    },
+                    "legend_type": "categorical",
+                    "legend_classes": [
+                        {
+                            "label": "Mostly GAP 1\u20132 (30x30)",
+                            "color": "#1b6e3a"
+                        },
+                        {
+                            "label": "Mostly GAP 3\u20134 (other conserved or public)",
+                            "color": "#7dbb63"
+                        }
                     ]
                 }
             ]
@@ -839,7 +913,7 @@
     ],
     "plugins": [
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/mcp.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.0.0/core/plugins/mcp.js",
             "options": {
                 "worker": "worker.js",
                 "worker_config": {
@@ -861,25 +935,29 @@
             }
         },
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/hex.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.0.0/core/plugins/hex.js",
             "options": {
                 "geo_query_wasm": "v0.8.0"
             }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.0.0/core/plugins/draw.js",
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/geolocate.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.0.0/core/plugins/geolocate.js",
             "options": {
                 "button": true,
                 "agent_tool": false
             }
         },
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/uploads.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.0.0/core/plugins/uploads.js",
             "options": {
                 "max_bytes": 20971520
             }
         }
     ],
-    "export": true
+    "export": true,
+    "default_basemap": "plain",
+    "format": {
+        "pct_decimals": 1
+    }
 }
