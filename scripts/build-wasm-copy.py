@@ -47,6 +47,10 @@ REDIRECT = re.compile(
     r"\s*<script>\s*// The site moved off GitHub Pages to NRP.*?</script>", re.S)
 
 
+# The report's blocks in layers-input.json (glen v5), left out of this copy.
+REPORT_KEYS = ("subject", "sections", "references", "report", "tokens", "table", "max_queries_in_flight")
+
+
 def to_source_coop(url):
     return NRP_HTTPS.sub(SC_HTTPS, url)
 
@@ -71,9 +75,16 @@ def build(root, out):
     # mcp plugin takes `worker` in place of `url`, and the hex plugin then
     # reads geo-query-wasm's tiles through it.
     cfg.pop("mcp_url", None)
+    # The Explore tab's report stays on the NRP app: its statewide queries run
+    # out of memory in the browser (geo-query-wasm's 4 GB) or take minutes,
+    # so this copy leaves out the report, its controls and its app code.
+    for k in REPORT_KEYS:
+        cfg.pop(k, None)
     plugins, mcp = [], 0
     for p in cfg.get("plugins", []):
         url = p if isinstance(p, str) else p["url"]
+        if url.endswith("/core/plugins/controls.js") or not url.startswith("https://"):
+            continue
         opts = {} if isinstance(p, str) else dict(p.get("options", {}))
         if url.endswith("/core/plugins/mcp.js"):
             mcp += 1
