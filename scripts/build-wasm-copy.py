@@ -80,6 +80,8 @@ def build(root, out):
     # so this copy leaves out the report, its controls and its app code.
     for k in REPORT_KEYS:
         cfg.pop(k, None)
+    # and with no report, no Explore tab to open on
+    cfg.get("sidebar", {}).pop("open", None)
     plugins, mcp = [], 0
     for p in cfg.get("plugins", []):
         url = p if isinstance(p, str) else p["url"]
