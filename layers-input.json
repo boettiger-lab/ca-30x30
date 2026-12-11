@@ -7,7 +7,8 @@
   },
   "sidebar": {
     "enabled": true,
-    "default_width": 640
+    "default_width": 640,
+    "open": "report"
   },
   "view": {
     "center": [
@@ -60,11 +61,6 @@
         "href": "#data",
         "external": false,
         "icon": "database"
-      },
-      {
-        "label": "Assessment Explorer",
-        "href": "/assessment/",
-        "variant": "chart"
       },
       {
         "label": "CBN Assessment",
