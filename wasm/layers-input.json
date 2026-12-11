@@ -62,11 +62,6 @@
                 "icon": "database"
             },
             {
-                "label": "Assessment Explorer",
-                "href": "/assessment/",
-                "variant": "chart"
-            },
-            {
                 "label": "CBN Assessment",
                 "href": "https://www.scienceforconservation.org/assets/downloads/AppendixC_TNC_CBN_Biodiversity_Assessment_2026_Final.pdf",
                 "variant": "doc"
