@@ -909,29 +909,29 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/geolocate.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/geolocate.js",
       "options": {
         "button": true,
         "agent_tool": false
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/uploads.js",
       "options": {
         "max_bytes": 20971520
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/controls.js",
       "options": {
         "controls": [
           {
