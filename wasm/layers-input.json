@@ -6,7 +6,6 @@
         "search_box": false
     },
     "sidebar": {
-        "enabled": true,
         "default_width": 640
     },
     "view": {
@@ -908,7 +907,7 @@
     ],
     "plugins": [
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/mcp.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/mcp.js",
             "options": {
                 "worker": "worker.js",
                 "worker_config": {
@@ -930,21 +929,21 @@
             }
         },
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/hex.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/hex.js",
             "options": {
                 "geo_query_wasm": "v0.8.0"
             }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/draw.js",
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/geolocate.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/geolocate.js",
             "options": {
                 "button": true,
                 "agent_tool": false
             }
         },
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.2/core/plugins/uploads.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/uploads.js",
             "options": {
                 "max_bytes": 20971520
             }
