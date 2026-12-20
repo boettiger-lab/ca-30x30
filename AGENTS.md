@@ -419,7 +419,7 @@ Then in `layers-input.json`, set both `collection_id` (the exact STAC `"id"`) an
 ```json
 {
     "collection_id": "pad-us-4.1-fee",
-    "collection_url": "https://s3-west.nrp-nautilus.io/public-padus/padus-4-1/fee/stac-collection.json",
+    "collection_url": "https://s3-west.nrp-nautilus.io/public-padus/padus-4-1/fee/collection.json",
     "assets": [...]
 }
 ```
