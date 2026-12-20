@@ -95,8 +95,8 @@
   },
   "collections": [
     {
-      "collection_id": "ca30x30-conserved-areas-terrestrial-2025",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/conserved-areas-terrestrial-2025/stac-collection.json",
+      "collection_id": "ca30x30/conserved-areas-terrestrial-2025",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/conserved-areas-terrestrial-2025/collection.json",
       "assets": [
         {
           "id": "conserved-areas-terrestrial-2025-pmtiles",
@@ -189,8 +189,8 @@
       ]
     },
     {
-      "collection_id": "ca-climate-zones",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/ca-climate-zones/stac-collection.json",
+      "collection_id": "ca30x30/ca-climate-zones",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/ca-climate-zones/collection.json",
       "assets": [
         {
           "id": "ca-climate-zones-cog",
@@ -201,8 +201,8 @@
       ]
     },
     {
-      "collection_id": "ca30x30-ecoregion",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/ecoregion/stac-collection.json",
+      "collection_id": "ca30x30/ecoregion",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/ecoregion/collection.json",
       "assets": [
         {
           "id": "ecoregion-pmtiles",
@@ -216,8 +216,8 @@
       ]
     },
     {
-      "collection_id": "cwhr13",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/cwhr13/stac-collection.json",
+      "collection_id": "ca30x30/cwhr13",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/cwhr13/collection.json",
       "assets": [
         {
           "id": "cwhr13-cog",
@@ -228,8 +228,8 @@
       ]
     },
     {
-      "collection_id": "cwhr",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/cwhr/stac-collection.json",
+      "collection_id": "ca30x30/cwhr",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/cwhr/collection.json",
       "assets": [
         {
           "id": "cwhr-cog",
@@ -240,8 +240,8 @@
       ]
     },
     {
-      "collection_id": "ace-terrestrial-biodiversity-summary",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-cdfw/ace/terrestrial-biodiversity-summary/stac-collection.json",
+      "collection_id": "cdfw/ace/terrestrial-biodiversity-summary",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-cdfw/ace/terrestrial-biodiversity-summary/collection.json",
       "assets": [
         {
           "id": "terrestrial-biodiversity-summary-pmtiles",
@@ -442,8 +442,8 @@
       ]
     },
     {
-      "collection_id": "plant-richness",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/plant-richness/stac-collection.json",
+      "collection_id": "ca30x30/plant-richness",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/plant-richness/collection.json",
       "assets": [
         {
           "id": "plant-richness-cog",
@@ -455,8 +455,8 @@
       ]
     },
     {
-      "collection_id": "rarity-weighted-endemic-plant-richness",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/rarity-weighted-endemic-plant-richness/stac-collection.json",
+      "collection_id": "ca30x30/rarity-weighted-endemic-plant-richness",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/rarity-weighted-endemic-plant-richness/collection.json",
       "assets": [
         {
           "id": "rarity-weighted-endemic-plant-richness-cog",
@@ -468,8 +468,8 @@
       ]
     },
     {
-      "collection_id": "freshwater-species-richness",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/freshwater-species-richness/stac-collection.json",
+      "collection_id": "ca30x30/freshwater-species-richness",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/freshwater-species-richness/collection.json",
       "assets": [
         {
           "id": "freshwater-species-richness-pmtiles",
@@ -486,8 +486,8 @@
       ]
     },
     {
-      "collection_id": "present-day-connectivity-categories",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-connectivity/present-day-connectivity/categories/stac-collection.json",
+      "collection_id": "connectivity/present-day-connectivity/categories",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-connectivity/present-day-connectivity/categories/collection.json",
       "assets": [
         {
           "id": "present-day-connectivity-categories-cog",
@@ -498,8 +498,8 @@
       ]
     },
     {
-      "collection_id": "climate-migration-routes",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-connectivity/climate-migration-routes/stac-collection.json",
+      "collection_id": "connectivity/climate-migration-routes",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-connectivity/climate-migration-routes/collection.json",
       "assets": [
         {
           "id": "climate-migration-routes-cog",
@@ -510,8 +510,8 @@
       ]
     },
     {
-      "collection_id": "regional-connectivity-linkages",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-connectivity/regional-connectivity-linkages/stac-collection.json",
+      "collection_id": "connectivity/regional-connectivity-linkages",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-connectivity/regional-connectivity-linkages/collection.json",
       "assets": [
         {
           "id": "regional-connectivity-linkages-pmtiles",
@@ -527,8 +527,8 @@
       ]
     },
     {
-      "collection_id": "wetlands-nwi",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/nwi/stac-collection.json",
+      "collection_id": "wetlands/nwi",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/nwi/collection.json",
       "assets": [
         {
           "id": "nwi-pmtiles",
@@ -558,8 +558,8 @@
       ]
     },
     {
-      "collection_id": "gde-vegetation",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/groundwater-dependent-ecosystems/vegetation/stac-collection.json",
+      "collection_id": "ca30x30/groundwater-dependent-ecosystems/vegetation",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/groundwater-dependent-ecosystems/vegetation/collection.json",
       "assets": [
         {
           "id": "gde-vegetation-pmtiles",
@@ -576,8 +576,8 @@
       ]
     },
     {
-      "collection_id": "gde-wetlands",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/groundwater-dependent-ecosystems/wetlands/stac-collection.json",
+      "collection_id": "ca30x30/groundwater-dependent-ecosystems/wetlands",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/groundwater-dependent-ecosystems/wetlands/collection.json",
       "assets": [
         {
           "id": "gde-wetlands-pmtiles",
@@ -593,8 +593,8 @@
       ]
     },
     {
-      "collection_id": "sea-level-rise",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/sea-level-rise/stac-collection.json",
+      "collection_id": "hazard/sea-level-rise",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/sea-level-rise/collection.json",
       "assets": [
         {
           "id": "sea-level-rise-pmtiles",
@@ -610,8 +610,8 @@
       ]
     },
     {
-      "collection_id": "flood-hazard",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/flood-hazard/stac-collection.json",
+      "collection_id": "hazard/flood-hazard",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/flood-hazard/collection.json",
       "assets": [
         {
           "id": "flood-hazard-pmtiles",
@@ -641,8 +641,8 @@
       ]
     },
     {
-      "collection_id": "mid-century-habitat-climate-exposure",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/mid-century-habitat-climate-exposure/stac-collection.json",
+      "collection_id": "hazard/mid-century-habitat-climate-exposure",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-hazard/mid-century-habitat-climate-exposure/collection.json",
       "assets": [
         {
           "id": "cnrm-cog",
@@ -654,8 +654,8 @@
       ]
     },
     {
-      "collection_id": "calfire-2025-firep",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-fire/calfire-2025/firep/stac-collection.json",
+      "collection_id": "fire/calfire-2025/firep",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-fire/calfire-2025/firep/collection.json",
       "assets": [
         {
           "id": "firep-pmtiles",
@@ -672,8 +672,8 @@
       ]
     },
     {
-      "collection_id": "calenviroscreen-5-0",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-calenviroscreen/stac-collection.json",
+      "collection_id": "calenviroscreen",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-calenviroscreen/collection.json",
       "assets": [
         {
           "id": "ces5-pmtiles",
@@ -690,8 +690,8 @@
       ]
     },
     {
-      "collection_id": "census-2024-state",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/state/stac-collection.json",
+      "collection_id": "census/census-2024/state",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/state/collection.json",
       "assets": [
         {
           "id": "state-pmtiles",
@@ -706,8 +706,8 @@
       ]
     },
     {
-      "collection_id": "census-2024-county",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/stac-collection.json",
+      "collection_id": "census/census-2024/county",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/collection.json",
       "assets": [
         {
           "id": "county-pmtiles",
@@ -722,8 +722,8 @@
       ]
     },
     {
-      "collection_id": "census-2024-tract",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/tract/stac-collection.json",
+      "collection_id": "census/census-2024/tract",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/tract/collection.json",
       "assets": [
         {
           "id": "tract-pmtiles",
@@ -738,8 +738,8 @@
       ]
     },
     {
-      "collection_id": "usgs-wbd-hu8",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu8/stac-collection.json",
+      "collection_id": "usgs-wbd/wbd/hu8",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu8/collection.json",
       "assets": [
         {
           "id": "hu8-pmtiles",
@@ -755,8 +755,8 @@
       ]
     },
     {
-      "collection_id": "usgs-wbd-hu12",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu12/stac-collection.json",
+      "collection_id": "usgs-wbd/wbd/hu12",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu12/collection.json",
       "assets": [
         {
           "id": "hu12-pmtiles",
@@ -772,8 +772,8 @@
       ]
     },
     {
-      "collection_id": "usgs-nhdplus-hr-flowline",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-nhd/nhdplus-hr/flowline/stac-collection.json",
+      "collection_id": "usgs-nhd/nhdplus-hr/flowline",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-nhd/nhdplus-hr/flowline/collection.json",
       "assets": [
         {
           "id": "flowline-pmtiles",
@@ -791,8 +791,8 @@
       ]
     },
     {
-      "collection_id": "usgs-nhd-streams-by-order",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-nhd/streams-by-order/stac-collection.json",
+      "collection_id": "usgs-nhd/streams-by-order",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-nhd/streams-by-order/collection.json",
       "assets": [
         {
           "id": "streams-by-order-pmtiles",
@@ -809,8 +809,8 @@
       ]
     },
     {
-      "collection_id": "usgs-nhd-perennial-streams",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-nhd/perennial-streams/stac-collection.json",
+      "collection_id": "usgs-nhd/perennial-streams",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-nhd/perennial-streams/collection.json",
       "assets": [
         {
           "id": "perennial-streams-pmtiles",
@@ -827,8 +827,8 @@
       ]
     },
     {
-      "collection_id": "fmmp-2022",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/fmmp-2022/stac-collection.json",
+      "collection_id": "ca30x30/fmmp-2022",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca30x30/fmmp-2022/collection.json",
       "assets": [
         {
           "id": "fmmp-2022-pmtiles",
@@ -888,8 +888,8 @@
       ]
     },
     {
-      "collection_id": "ca-dac-eda-2023",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca-dac/stac-collection.json",
+      "collection_id": "ca-dac",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-ca-dac/collection.json",
       "assets": [
         {
           "id": "dac-tract-pmtiles",
@@ -908,29 +908,29 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/geolocate.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/geolocate.js",
       "options": {
         "button": true,
         "agent_tool": false
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/uploads.js",
       "options": {
         "max_bytes": 20971520
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/controls.js",
       "options": {
         "controls": [
           {
