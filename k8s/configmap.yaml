@@ -41,6 +41,14 @@ data:
         include /etc/nginx/glen/mcp.conf;
         include /etc/nginx/glen/spa.conf;
 
+        # The glen-charts Assessment Explorer at /assessment/ is now part of the map app (GLEN v5), so
+        # the page forwards there. Only the page: the map app still loads SQL and
+        # data from assessment/.
+        location ~ ^/assessment/?(index\.html)?$ {
+            absolute_redirect off;
+            return 301 /;
+        }
+
         location /stac/ {
             alias /usr/share/nginx/html/stac/;
         }
