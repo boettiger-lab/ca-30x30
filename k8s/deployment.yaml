@@ -51,10 +51,10 @@ spec:
           # Curated STAC catalog served at /stac/catalog.json, the `catalog`
           # GLEN loads (ca-30x30#126).
           cp -r /tmp/repo/stac /usr/share/nginx/html/
-          # The shared nginx snippets (glen-ops#340): glen-template's nginx-v6, fetched
+          # The shared nginx snippets (glen-ops#340): glen-template's nginx-v7, fetched
           # by commit, since anyone who can push to glen-template can move a tag (glen-ops#365).
           git init -q /tmp/glen
-          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git c88b64885cd6175257ae08e48f2072b7cba6c6fd  # nginx-v6
+          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git 17cf83b1a77360fac1de3b775a757d859e70ba13  # nginx-v7
           git -C /tmp/glen checkout -q FETCH_HEAD
           cp /tmp/glen/nginx/* /glen-nginx/
         volumeMounts:
